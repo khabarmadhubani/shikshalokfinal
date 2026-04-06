@@ -58,24 +58,41 @@ At minimum, set these values:
 
 ## Step 4: Set Up the Database
 
-Install drizzle-kit for schema setup:
+Two SQL files are included in this package:
+
+| File | Purpose |
+|------|---------|
+| `database-schema.sql` | Creates all tables (no data) — use this for a fresh install |
+| `database-full-dump.sql` | Schema + all current data — use this to restore the full database |
+
+### Option A — Fresh Install (recommended for new servers)
+
+Connect to your PostgreSQL database and run the schema file:
 
 ```bash
-npm install drizzle-kit drizzle-orm pg dotenv
+psql "$DATABASE_URL" -f database-schema.sql
 ```
 
-Push the database schema (creates all tables):
-```bash
-npx dotenv -e .env -- npx drizzle-kit push \
-  --dialect=postgresql \
-  --schema=node_modules/@workspace/db/src/schema/index.ts \
-  --url=$DATABASE_URL
+Or from inside psql:
+```sql
+\i /path/to/database-schema.sql
 ```
 
-**Easier alternative:** Run the app once and the server will auto-seed the DB:
+Then start the server — it will seed the default admin user automatically on first boot.
+
+### Option B — Full Restore (copies all existing data)
+
 ```bash
-PORT=3000 NODE_ENV=production node --enable-source-maps dist/index.mjs
+psql "$DATABASE_URL" -f database-full-dump.sql
 ```
+
+### Option C — Via pgAdmin or Hostinger DB Panel
+
+1. Open pgAdmin or Hostinger's database manager
+2. Select your database → **Query Tool**
+3. Open `database-schema.sql` (or `database-full-dump.sql`) and click **Run**
+
+> **Hostinger Tip**: If using Hostinger's managed PostgreSQL, go to **Databases → phpPgAdmin** and use the SQL tab to paste and run the contents of `database-schema.sql`.
 
 ---
 
