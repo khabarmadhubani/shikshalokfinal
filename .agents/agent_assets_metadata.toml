@@ -29,3 +29,9 @@ id = "vP9IbGA1mUJu68MdTcVoS"
 uri = "file://shikshalok-production.tar.gz"
 type = "unspecified"
 title = "ShikshaLok Production Package (4.8 MB)"
+
+[[outputs]]
+id = "G82K_mOb5wCmcrkLFkwde"
+uri = "file://shikshaalok-production.tar.gz"
+type = "unspecified"
+title = "ShikshaLok — Production Build (Hostinger Ready)"

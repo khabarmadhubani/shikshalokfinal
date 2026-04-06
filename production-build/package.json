@@ -1,0 +1,17 @@
+{
+  "name": "shikshaalok-production",
+  "version": "1.0.0",
+  "description": "ShikshaLok — Production Server",
+  "type": "module",
+  "scripts": {
+    "start": "node --enable-source-maps dist/index.mjs",
+    "db:push": "node -e \"require('dotenv').config()\" && npx drizzle-kit push --config=drizzle.config.cjs",
+    "db:migrate": "node -e \"require('dotenv').config()\" && npx drizzle-kit migrate --config=drizzle.config.cjs"
+  },
+  "dependencies": {
+    "nodemailer": "^8.0.4"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
