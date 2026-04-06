@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">ShikshaLok</string>
+    <string name="title_activity_main">ShikshaLok</string>
+    <string name="package_name">com.shikshalok.app</string>
+    <string name="custom_url_scheme">com.shikshalok.app</string>
+</resources>

@@ -289,7 +289,7 @@ export default function Users() {
                       </div>
                     </div>
                   </td>
-                  <td className="px-4 py-3 text-xs text-muted-foreground">{(user as unknown as Record<string, unknown>).mobile as string || "—"}</td>
+                  <td className="px-4 py-3 text-xs text-muted-foreground">{user.mobile || "—"}</td>
                   <td className="px-4 py-3"><RoleBadge role={user.role} /></td>
                   <td className="px-4 py-3"><StatusBadge status={user.status} /></td>
                   <td className="px-4 py-3">

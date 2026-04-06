@@ -34,6 +34,7 @@ export interface User {
   id: string;
   name: string;
   email: string;
+  mobile?: string;
   role: UserRole;
   status: UserStatus;
   xp: number;
