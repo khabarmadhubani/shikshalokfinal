@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/educator-panel/"
+title = "ShikshaLok Educator Panel"
+version = "1.0.0"
+id = "artifacts/educator-panel"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/educator-panel/" ]
+localPort = 21669
+
+[services.development]
+run = "pnpm --filter @workspace/educator-panel run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/educator-panel", "run", "build" ]
+publicDir = "artifacts/educator-panel/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21669"
+BASE_PATH = "/educator-panel/"

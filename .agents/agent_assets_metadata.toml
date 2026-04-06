@@ -1,0 +1,31 @@
+uploads = []
+
+[[generated]]
+id = "TeurkZ0RNdP-CZTCT0QFg"
+uri = "file://artifacts/mobile/assets/images/icon.png"
+type = "image"
+title = "edtech app icon"
+
+[[generated]]
+id = "LswSU7rK5SW9uFOiQiiQx"
+uri = "file://artifacts/mobile/assets/images/course_placeholder.png"
+type = "image"
+title = "course placeholder"
+
+[[generated]]
+id = "ClADB_QlJtdsG2gN4vFaV"
+uri = "file://artifacts/mobile/assets/images/hero_banner.png"
+type = "image"
+title = "hero banner"
+
+[[generated]]
+id = "15zHbC33kQx19SISSv6OE"
+uri = "file://artifacts/website/src/assets/hero.png"
+type = "image"
+title = "Indian students studying together library"
+
+[[outputs]]
+id = "vP9IbGA1mUJu68MdTcVoS"
+uri = "file://shikshalok-production.tar.gz"
+type = "unspecified"
+title = "ShikshaLok Production Package (4.8 MB)"

@@ -1,0 +1,106 @@
+Fix the LIVE CLASS system UI and functionality.
+
+CURRENT ISSUE:
+- The same "waiting screen" (student view) is showing for Admin, Educator, and Students.
+- Admin/Educator cannot see any controls to start live (no camera, mic, or go live button).
+
+REQUIRED FIX:
+
+1. ROLE-BASED UI (VERY IMPORTANT)
+
+- Detect user role:
+  - admin
+  - educator
+  - student
+
+- Render DIFFERENT UI based on role:
+
+IF role = "student":
+  → Show:
+     - Waiting screen (until live starts)
+     - Live video player (after start)
+     - Chat panel
+     - NO camera/mic controls
+
+IF role = "admin" OR "educator":
+  → Show BROADCAST CONTROL PANEL instead of waiting screen
+
+2. EDUCATOR / ADMIN LIVE CONTROL PANEL
+
+Create a "Go Live Setup Screen":
+
+- Show:
+  - Camera selector dropdown
+  - Microphone selector dropdown
+  - Video preview
+  - Mic test indicator
+
+- Buttons:
+  - "Start Live" (Go Live)
+  - Camera ON/OFF
+  - Mic ON/OFF
+  - Screen Share
+
+3. GO LIVE FUNCTIONALITY
+
+- When Admin/Educator clicks "Start Live":
+  → Initialize WebRTC stream
+  → Publish stream as broadcaster
+
+- After going live:
+  → Replace setup screen with LIVE CONTROL UI
+
+4. STUDENT VIEW SYNC
+
+- Students should see:
+  - "Waiting..." screen BEFORE live starts
+  - Automatically switch to LIVE video when educator starts
+
+5. CONDITIONAL RENDERING (FRONTEND)
+
+Pseudo logic:
+
+if (user.role === "admin" || user.role === "educator") {
+   showLiveControlPanel();
+} else {
+   showStudentView();
+}
+
+6. BACKEND VALIDATION
+
+- Only admin/educator can:
+  - Start live session
+  - Publish stream
+
+- Students:
+  - Can only consume stream
+  - Cannot access broadcaster APIs
+
+7. UI CHANGES
+
+REMOVE for admin/educator:
+- "Waiting for educator" screen
+
+ADD:
+- Professional broadcaster UI (like YouTube Live dashboard)
+
+8. STATE MANAGEMENT
+
+- Maintain live status:
+  - isLive = false → show waiting (students)
+  - isLive = true → show stream
+
+9. ERROR HANDLING
+
+- If educator tries to go live without camera/mic:
+  → Show warning
+
+IMPORTANT:
+- This is NOT a meeting app
+- Only ONE broadcaster allowed
+- Students must never see control panel
+
+DELIVERABLE:
+- Separate UI for admin/educator and student
+- Working "Go Live" button
+- Camera/mic working before live starts

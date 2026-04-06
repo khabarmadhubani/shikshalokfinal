@@ -1,0 +1,1136 @@
+openapi: 3.1.0
+info:
+  title: Api
+  version: 0.1.0
+  description: ShikshaLok API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: users
+    description: User management
+  - name: courses
+    description: Course management
+  - name: lessons
+    description: Lesson management
+  - name: tests
+    description: Mock test management
+  - name: analytics
+    description: Analytics and reporting
+  - name: settings
+    description: App settings management
+  - name: notifications
+    description: Notification management
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+
+  /users:
+    get:
+      operationId: listUsers
+      tags: [users]
+      summary: List all users
+      parameters:
+        - name: role
+          in: query
+          schema:
+            type: string
+        - name: search
+          in: query
+          schema:
+            type: string
+        - name: page
+          in: query
+          schema:
+            type: number
+        - name: limit
+          in: query
+          schema:
+            type: number
+      responses:
+        "200":
+          description: List of users
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserListResponse"
+    post:
+      operationId: createUser
+      tags: [users]
+      summary: Create a new user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateUserBody"
+      responses:
+        "201":
+          description: User created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+
+  /users/{id}:
+    get:
+      operationId: getUser
+      tags: [users]
+      summary: Get user by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: User found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+    put:
+      operationId: updateUser
+      tags: [users]
+      summary: Update user
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateUserBody"
+      responses:
+        "200":
+          description: User updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+    delete:
+      operationId: deleteUser
+      tags: [users]
+      summary: Delete user
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: User deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SuccessResponse"
+
+  /courses:
+    get:
+      operationId: listCourses
+      tags: [courses]
+      summary: List all courses
+      parameters:
+        - name: category
+          in: query
+          schema:
+            type: string
+        - name: status
+          in: query
+          schema:
+            type: string
+        - name: search
+          in: query
+          schema:
+            type: string
+        - name: page
+          in: query
+          schema:
+            type: number
+        - name: limit
+          in: query
+          schema:
+            type: number
+      responses:
+        "200":
+          description: List of courses
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CourseListResponse"
+    post:
+      operationId: createCourse
+      tags: [courses]
+      summary: Create a course
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateCourseBody"
+      responses:
+        "201":
+          description: Course created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Course"
+
+  /courses/{id}:
+    get:
+      operationId: getCourse
+      tags: [courses]
+      summary: Get course by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Course found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Course"
+    put:
+      operationId: updateCourse
+      tags: [courses]
+      summary: Update course
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateCourseBody"
+      responses:
+        "200":
+          description: Course updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Course"
+    delete:
+      operationId: deleteCourse
+      tags: [courses]
+      summary: Delete course
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Course deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SuccessResponse"
+
+  /analytics/dashboard:
+    get:
+      operationId: getDashboardStats
+      tags: [analytics]
+      summary: Get dashboard summary stats
+      responses:
+        "200":
+          description: Dashboard stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardStats"
+
+  /analytics/revenue:
+    get:
+      operationId: getRevenueAnalytics
+      tags: [analytics]
+      summary: Get revenue analytics
+      parameters:
+        - name: period
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Revenue analytics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RevenueAnalytics"
+
+  /analytics/users:
+    get:
+      operationId: getUserAnalytics
+      tags: [analytics]
+      summary: Get user growth analytics
+      responses:
+        "200":
+          description: User analytics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserAnalytics"
+
+  /settings:
+    get:
+      operationId: getSettings
+      tags: [settings]
+      summary: Get app settings
+      responses:
+        "200":
+          description: App settings
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AppSettings"
+    put:
+      operationId: updateSettings
+      tags: [settings]
+      summary: Update app settings
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateSettingsBody"
+      responses:
+        "200":
+          description: Settings updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AppSettings"
+
+  /notifications/broadcast:
+    post:
+      operationId: broadcastNotification
+      tags: [notifications]
+      summary: Broadcast notification to all users
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BroadcastNotificationBody"
+      responses:
+        "200":
+          description: Notification sent
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SuccessResponse"
+
+  /tests:
+    get:
+      operationId: listTests
+      tags: [tests]
+      summary: List all mock tests
+      responses:
+        "200":
+          description: List of tests
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TestListResponse"
+    post:
+      operationId: createTest
+      tags: [tests]
+      summary: Create a mock test
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateTestBody"
+      responses:
+        "201":
+          description: Test created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MockTest"
+
+  /tests/{id}:
+    put:
+      operationId: updateTest
+      tags: [tests]
+      summary: Update mock test
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateTestBody"
+      responses:
+        "200":
+          description: Test updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MockTest"
+    delete:
+      operationId: deleteTest
+      tags: [tests]
+      summary: Delete mock test
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Test deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SuccessResponse"
+
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required: [status]
+
+    SuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        message:
+          type: string
+      required: [success]
+
+    User:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        email:
+          type: string
+        role:
+          type: string
+          enum: [student, educator, admin]
+        status:
+          type: string
+          enum: [active, suspended, pending]
+        xp:
+          type: number
+        level:
+          type: number
+        streakDays:
+          type: number
+        enrolledCourses:
+          type: number
+        createdAt:
+          type: string
+        avatar:
+          type: string
+          nullable: true
+      required: [id, name, email, role, status, xp, level, streakDays, enrolledCourses, createdAt]
+
+    UserListResponse:
+      type: object
+      properties:
+        users:
+          type: array
+          items:
+            $ref: "#/components/schemas/User"
+        total:
+          type: number
+        page:
+          type: number
+        limit:
+          type: number
+      required: [users, total, page, limit]
+
+    CreateUserBody:
+      type: object
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+        role:
+          type: string
+        password:
+          type: string
+      required: [name, email, role, password]
+
+    UpdateUserBody:
+      type: object
+      properties:
+        name:
+          type: string
+        lastName:
+          type: string
+        email:
+          type: string
+        mobile:
+          type: string
+        address:
+          type: string
+        role:
+          type: string
+        status:
+          type: string
+        avatar:
+          type: string
+
+    Course:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        instructor:
+          type: string
+        category:
+          type: string
+        status:
+          type: string
+          enum: [published, draft, pending, rejected]
+        rating:
+          type: number
+        studentsCount:
+          type: number
+        lessonsCount:
+          type: number
+        duration:
+          type: string
+        price:
+          type: number
+        isFree:
+          type: boolean
+        isPremium:
+          type: boolean
+        tags:
+          type: array
+          items:
+            type: string
+        description:
+          type: string
+        createdAt:
+          type: string
+        revenue:
+          type: number
+        thumbnailUrl:
+          type: string
+          nullable: true
+        introVideoUrl:
+          type: string
+          nullable: true
+        reelsViewCount:
+          type: number
+        likesCount:
+          type: number
+      required: [id, title, instructor, category, status, rating, studentsCount, lessonsCount, duration, price, isFree, isPremium, tags, description, createdAt, revenue]
+
+    CourseListResponse:
+      type: object
+      properties:
+        courses:
+          type: array
+          items:
+            $ref: "#/components/schemas/Course"
+        total:
+          type: number
+        page:
+          type: number
+        limit:
+          type: number
+      required: [courses, total, page, limit]
+
+    CreateCourseBody:
+      type: object
+      properties:
+        title:
+          type: string
+        instructor:
+          type: string
+        category:
+          type: string
+        description:
+          type: string
+        price:
+          type: number
+        isFree:
+          type: boolean
+        isPremium:
+          type: boolean
+        thumbnailUrl:
+          type: string
+          nullable: true
+        introVideoUrl:
+          type: string
+          nullable: true
+        tags:
+          type: array
+          items:
+            type: string
+      required: [title, instructor, category, description, price, isFree, isPremium, tags]
+
+    UpdateCourseBody:
+      type: object
+      properties:
+        title:
+          type: string
+        instructor:
+          type: string
+        category:
+          type: string
+        description:
+          type: string
+        price:
+          type: number
+        isFree:
+          type: boolean
+        isPremium:
+          type: boolean
+        status:
+          type: string
+        thumbnailUrl:
+          type: string
+          nullable: true
+        introVideoUrl:
+          type: string
+          nullable: true
+        tags:
+          type: array
+          items:
+            type: string
+
+    MockTest:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        subject:
+          type: string
+        questionCount:
+          type: number
+        duration:
+          type: number
+        difficulty:
+          type: string
+          enum: [easy, medium, hard]
+        negativeMarking:
+          type: boolean
+        maxScore:
+          type: number
+        attemptedBy:
+          type: number
+        avgScore:
+          type: number
+        status:
+          type: string
+          enum: [active, draft, archived]
+        createdAt:
+          type: string
+      required: [id, title, subject, questionCount, duration, difficulty, negativeMarking, maxScore, attemptedBy, avgScore, status, createdAt]
+
+    TestListResponse:
+      type: object
+      properties:
+        tests:
+          type: array
+          items:
+            $ref: "#/components/schemas/MockTest"
+        total:
+          type: number
+      required: [tests, total]
+
+    CreateTestBody:
+      type: object
+      properties:
+        title:
+          type: string
+        subject:
+          type: string
+        questionCount:
+          type: number
+        duration:
+          type: number
+        difficulty:
+          type: string
+        negativeMarking:
+          type: boolean
+        maxScore:
+          type: number
+      required: [title, subject, questionCount, duration, difficulty, negativeMarking, maxScore]
+
+    UpdateTestBody:
+      type: object
+      properties:
+        title:
+          type: string
+        subject:
+          type: string
+        questionCount:
+          type: number
+        duration:
+          type: number
+        difficulty:
+          type: string
+        negativeMarking:
+          type: boolean
+        maxScore:
+          type: number
+        status:
+          type: string
+
+    DashboardStats:
+      type: object
+      properties:
+        totalUsers:
+          type: number
+        totalStudents:
+          type: number
+        totalEducators:
+          type: number
+        totalCourses:
+          type: number
+        totalRevenue:
+          type: number
+        activeStreaks:
+          type: number
+        newUsersToday:
+          type: number
+        newCoursesToday:
+          type: number
+        avgRating:
+          type: number
+        totalLessonsCompleted:
+          type: number
+        recentActivity:
+          type: array
+          items:
+            $ref: "#/components/schemas/ActivityItem"
+        topCourses:
+          type: array
+          items:
+            $ref: "#/components/schemas/Course"
+      required: [totalUsers, totalStudents, totalEducators, totalCourses, totalRevenue, activeStreaks, newUsersToday, newCoursesToday, avgRating, totalLessonsCompleted, recentActivity, topCourses]
+
+    ActivityItem:
+      type: object
+      properties:
+        id:
+          type: string
+        type:
+          type: string
+        message:
+          type: string
+        timestamp:
+          type: string
+        user:
+          type: string
+      required: [id, type, message, timestamp, user]
+
+    RevenueAnalytics:
+      type: object
+      properties:
+        totalRevenue:
+          type: number
+        monthlyRevenue:
+          type: array
+          items:
+            $ref: "#/components/schemas/MonthlyRevenue"
+        revenueByCategory:
+          type: array
+          items:
+            $ref: "#/components/schemas/CategoryRevenue"
+        subscriptionRevenue:
+          type: number
+        courseRevenue:
+          type: number
+      required: [totalRevenue, monthlyRevenue, revenueByCategory, subscriptionRevenue, courseRevenue]
+
+    MonthlyRevenue:
+      type: object
+      properties:
+        month:
+          type: string
+        revenue:
+          type: number
+        students:
+          type: number
+      required: [month, revenue, students]
+
+    CategoryRevenue:
+      type: object
+      properties:
+        category:
+          type: string
+        revenue:
+          type: number
+        percentage:
+          type: number
+      required: [category, revenue, percentage]
+
+    UserAnalytics:
+      type: object
+      properties:
+        totalUsers:
+          type: number
+        growthRate:
+          type: number
+        weeklySignups:
+          type: array
+          items:
+            $ref: "#/components/schemas/WeeklySignup"
+        usersByRole:
+          type: array
+          items:
+            $ref: "#/components/schemas/RoleCount"
+        retentionRate:
+          type: number
+        avgSessionDuration:
+          type: number
+      required: [totalUsers, growthRate, weeklySignups, usersByRole, retentionRate, avgSessionDuration]
+
+    WeeklySignup:
+      type: object
+      properties:
+        day:
+          type: string
+        count:
+          type: number
+      required: [day, count]
+
+    RoleCount:
+      type: object
+      properties:
+        role:
+          type: string
+        count:
+          type: number
+      required: [role, count]
+
+    AppSettings:
+      type: object
+      properties:
+        platformName:
+          type: string
+        primaryColor:
+          type: string
+        accentColor:
+          type: string
+        logoUrl:
+          type: string
+        maintenanceMode:
+          type: boolean
+        allowRegistration:
+          type: boolean
+        emailVerificationRequired:
+          type: boolean
+        maxFreeCoursesPerUser:
+          type: number
+        subscriptionPrice:
+          type: number
+        referralBonusXP:
+          type: number
+        dailyGoalMinutes:
+          type: number
+        streakFreezesAllowed:
+          type: number
+        featuredBannerText:
+          type: string
+        supportEmail:
+          type: string
+        privacyPolicy:
+          type: string
+        contactPhone:
+          type: string
+        contactEmail:
+          type: string
+        contactAddress:
+          type: string
+        splashScreenUrl:
+          type: string
+        appIconUrl:
+          type: string
+        playStoreUrl:
+          type: string
+        appStoreUrl:
+          type: string
+        facebookUrl:
+          type: string
+        instagramUrl:
+          type: string
+        youtubeUrl:
+          type: string
+        twitterUrl:
+          type: string
+        whatsappNumber:
+          type: string
+        telegramUrl:
+          type: string
+        tabFontWeight:
+          type: string
+        websiteConfig:
+          type: string
+        appPrimaryColor:
+          type: string
+        appBgColor:
+          type: string
+        appCardColor:
+          type: string
+        homeTagline:
+          type: string
+        tabsConfig:
+          type: string
+        heroSections:
+          type: string
+        pageConfigs:
+          type: string
+        paymentGateways:
+          type: string
+        educatorPanelFeatures:
+          type: string
+        bannerEnabled:
+          type: boolean
+        bannerBadge:
+          type: string
+        bannerTitle:
+          type: string
+        bannerSubtitle:
+          type: string
+        bannerCta:
+          type: string
+        bannerGradientFrom:
+          type: string
+        bannerGradientMid:
+          type: string
+        bannerGradientTo:
+          type: string
+        showReels:
+          type: boolean
+        showLeaderboard:
+          type: boolean
+        showAiDoubt:
+          type: boolean
+        showStreak:
+          type: boolean
+        showCategoryFilter:
+          type: boolean
+        requireEmailOtp:
+          type: boolean
+        requireMobileOtp:
+          type: boolean
+        smtpEnabled:
+          type: boolean
+        smtpHost:
+          type: string
+        smtpPort:
+          type: number
+        smtpSecure:
+          type: boolean
+        smtpUser:
+          type: string
+        smtpPass:
+          type: string
+        smtpFrom:
+          type: string
+        smsEnabled:
+          type: boolean
+        smsProvider:
+          type: string
+        smsApiKey:
+          type: string
+        smsSenderId:
+          type: string
+        smsTemplateId:
+          type: string
+        smsSid:
+          type: string
+      required: [platformName, primaryColor, accentColor, maintenanceMode, allowRegistration, emailVerificationRequired, maxFreeCoursesPerUser, subscriptionPrice, referralBonusXP, dailyGoalMinutes, streakFreezesAllowed, featuredBannerText, supportEmail]
+
+    UpdateSettingsBody:
+      type: object
+      properties:
+        platformName:
+          type: string
+        primaryColor:
+          type: string
+        accentColor:
+          type: string
+        maintenanceMode:
+          type: boolean
+        allowRegistration:
+          type: boolean
+        emailVerificationRequired:
+          type: boolean
+        maxFreeCoursesPerUser:
+          type: number
+        subscriptionPrice:
+          type: number
+        referralBonusXP:
+          type: number
+        dailyGoalMinutes:
+          type: number
+        streakFreezesAllowed:
+          type: number
+        featuredBannerText:
+          type: string
+        supportEmail:
+          type: string
+        privacyPolicy:
+          type: string
+        contactPhone:
+          type: string
+        contactEmail:
+          type: string
+        contactAddress:
+          type: string
+        splashScreenUrl:
+          type: string
+        appIconUrl:
+          type: string
+        playStoreUrl:
+          type: string
+        appStoreUrl:
+          type: string
+        facebookUrl:
+          type: string
+        instagramUrl:
+          type: string
+        youtubeUrl:
+          type: string
+        twitterUrl:
+          type: string
+        whatsappNumber:
+          type: string
+        telegramUrl:
+          type: string
+        tabFontWeight:
+          type: string
+        websiteConfig:
+          type: string
+        appPrimaryColor:
+          type: string
+        appBgColor:
+          type: string
+        appCardColor:
+          type: string
+        homeTagline:
+          type: string
+        tabsConfig:
+          type: string
+        heroSections:
+          type: string
+        pageConfigs:
+          type: string
+        paymentGateways:
+          type: string
+        educatorPanelFeatures:
+          type: string
+        bannerEnabled:
+          type: boolean
+        bannerBadge:
+          type: string
+        bannerTitle:
+          type: string
+        bannerSubtitle:
+          type: string
+        bannerCta:
+          type: string
+        bannerGradientFrom:
+          type: string
+        bannerGradientMid:
+          type: string
+        bannerGradientTo:
+          type: string
+        showReels:
+          type: boolean
+        showLeaderboard:
+          type: boolean
+        showAiDoubt:
+          type: boolean
+        showStreak:
+          type: boolean
+        showCategoryFilter:
+          type: boolean
+        requireEmailOtp:
+          type: boolean
+        requireMobileOtp:
+          type: boolean
+        smtpEnabled:
+          type: boolean
+        smtpHost:
+          type: string
+        smtpPort:
+          type: number
+        smtpSecure:
+          type: boolean
+        smtpUser:
+          type: string
+        smtpPass:
+          type: string
+        smtpFrom:
+          type: string
+        smsEnabled:
+          type: boolean
+        smsProvider:
+          type: string
+        smsApiKey:
+          type: string
+        smsSenderId:
+          type: string
+        smsTemplateId:
+          type: string
+        smsSid:
+          type: string
+
+    BroadcastNotificationBody:
+      type: object
+      properties:
+        title:
+          type: string
+        message:
+          type: string
+        targetRole:
+          type: string
+        type:
+          type: string
+      required: [title, message, targetRole, type]

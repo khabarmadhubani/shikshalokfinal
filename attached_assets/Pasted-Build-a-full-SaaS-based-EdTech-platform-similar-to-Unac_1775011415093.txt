@@ -1,0 +1,161 @@
+Build a full SaaS-based EdTech platform similar to Unacademy with Web App + Mobile App (Android & iOS) connected via a single backend API.
+
+🔹 TECH STACK:
+
+BACKEND:
+
+Node.js (Express.js)
+PostgreSQL (Prisma ORM)
+Redis (caching)
+WebSocket (live classes + chat)
+JWT Authentication + Google OAuth
+
+WEB APP:
+
+Next.js (React)
+Tailwind CSS
+SSR + SEO optimized
+
+MOBILE APP:
+
+React Native (Expo)
+API-based architecture (same backend)
+Push Notifications (Firebase)
+
+STORAGE & VIDEO:
+
+AWS S3 / Cloudinary (media)
+Live streaming via WebRTC or Agora SDK
+
+PAYMENTS:
+
+Razorpay (India)
+Stripe (International)
+
+🔹 USER ROLES:
+
+Student
+Educator
+Admin (SaaS Owner)
+Sub-admin (Institute Owner - Multi-tenant)
+
+🔹 SAAS CORE ARCHITECTURE:
+
+Multi-tenant system (each institute gets its own dashboard)
+White-label support (custom logo, domain, theme)
+Tenant-based database structure
+Subscription billing per institute
+
+🔹 STUDENT FEATURES:
+
+Signup/Login (Email, OTP, Google)
+Browse & search courses
+Watch recorded videos
+Join live classes (chat + reactions)
+Attempt mock tests (timer + auto submit)
+Performance analytics dashboard
+Notes & bookmarks
+Download PDFs
+Leaderboard & gamification
+Subscription plans
+
+🔹 EDUCATOR FEATURES:
+
+Create & manage courses
+Upload videos, PDFs, quizzes
+Schedule live classes
+Create mock tests
+Student analytics
+Earnings dashboard
+Payout tracking
+
+🔹 ADMIN PANEL:
+
+Full SaaS control dashboard
+Manage tenants (institutes)
+Approve/reject educators & courses
+Revenue analytics
+Dynamic UI control (change colors, layout)
+Feature toggle system
+CMS (homepage builder)
+Coupon & subscription control
+
+🔹 MOBILE APP FEATURES:
+
+Fully synced with backend APIs
+Video player (adaptive streaming)
+Live class join + chat
+Offline downloads (limited DRM)
+Push notifications
+In-app purchases
+Smooth navigation UI
+
+🔹 MOCK TEST SYSTEM:
+
+Timer-based exams
+Negative marking
+Random question generation
+Rank & leaderboard
+CSV bulk upload
+Subject-wise analytics
+
+🔹 AI FEATURES:
+
+AI doubt solver chatbot
+AI course recommendation engine
+Auto quiz generator from video
+Weak topic detection
+Personalized study roadmap
+
+🔹 MONETIZATION:
+
+Monthly/yearly subscriptions
+Per-course purchase
+Educator revenue share
+Affiliate/referral system
+
+🔹 SECURITY:
+
+Rate limiting
+Role-based access control
+Secure API validation
+Encrypted passwords
+
+🔹 UI/UX:
+
+Premium UI like Unacademy
+Dark/Light mode
+Smooth animations
+Fully responsive
+
+🔹 OUTPUT:
+
+Complete backend API
+Web app (Next.js)
+Mobile app (React Native Expo)
+Admin panel
+Database schema (Prisma)
+API documentation
+Deployment-ready (Docker)
+
+Enhance mobile experience:
+
+Add offline video download with encryption
+Add swipe-based UI like Instagram reels for short lessons
+Add streak system & daily goals
+Add push notification automation (reminders, offers)
+
+Growth features:
+
+Viral referral system (earn credits)
+Creator marketplace (educators sell courses)
+WhatsApp integration for sharing courses
+Regional language support (Hindi + local languages)
+
+Performance:
+
+Optimize API for low bandwidth users
+Lazy loading videos
+CDN for faster delivery
+
+Make the system production-ready, scalable, and cleanly structured.

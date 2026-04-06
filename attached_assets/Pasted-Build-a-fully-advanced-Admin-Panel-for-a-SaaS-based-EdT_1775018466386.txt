@@ -1,0 +1,127 @@
+Build a fully advanced Admin Panel for a SaaS-based EdTech platform (like Unacademy) with full control over Web App + Mobile App + Backend.
+
+🔹 TECH STACK:
+
+Frontend: Next.js (React) + Tailwind CSS
+Backend: Node.js (Express.js)
+Database: PostgreSQL (Prisma ORM)
+State Management: Redux Toolkit
+Charts: Recharts
+Authentication: JWT + Role-Based Access Control (RBAC)
+
+🔹 ADMIN ROLES:
+
+Super Admin (Full SaaS Owner)
+Sub Admin (Institute Owner)
+Moderator (Limited Access)
+
+🔹 DASHBOARD OVERVIEW:
+
+Total Users (Students + Educators)
+Active Users (Realtime)
+Total Revenue
+Daily/Monthly Growth Charts
+Course Performance Metrics
+Live classes running status
+
+🔹 USER MANAGEMENT:
+
+View all users (filter/search)
+Approve/ban/suspend users
+Role change (student → educator)
+Track activity logs
+KYC verification system
+
+🔹 EDUCATOR MANAGEMENT:
+
+Approve/reject educator applications
+View educator performance
+Revenue tracking
+Content quality rating system
+
+🔹 COURSE MANAGEMENT:
+
+Approve/reject courses
+Edit/delete any course
+Category management
+Featured course control
+
+🔹 MOCK TEST CONTROL:
+
+Manage question banks
+Bulk upload via CSV
+Set exam rules (timer, negative marking)
+Monitor live exams
+
+🔹 SAAS TENANT MANAGEMENT:
+
+Create/manage institutes (tenants)
+Assign custom domains
+White-label branding (logo, colors)
+Subscription plans per tenant
+Usage analytics per tenant
+
+🔹 UI CONTROL (VERY IMPORTANT):
+
+Change app colors, fonts, layout from admin
+Enable/disable features (feature toggle system)
+Control homepage sections (drag-drop CMS)
+Banner & promotion control
+
+🔹 FINANCE PANEL:
+
+Revenue dashboard
+Subscription tracking
+Payment logs (Razorpay/Stripe)
+Refund management
+Coupon system
+
+🔹 NOTIFICATION SYSTEM:
+
+Send push notifications (mobile)
+Send emails (bulk or targeted)
+Announcement system
+
+🔹 AI CONTROL PANEL:
+
+Enable/disable AI features
+Monitor AI responses
+Train/update AI data (optional)
+
+🔹 SECURITY PANEL:
+
+Admin login with 2FA
+IP restriction system
+Activity logs
+API rate limiting control
+
+🔹 ANALYTICS:
+
+Student engagement
+Course completion rate
+Drop-off tracking
+Revenue trends
+
+🔹 AUTOMATION:
+
+Auto course approval rules
+Auto email workflows
+Scheduled notifications
+
+🔹 API CONTROL:
+
+Monitor API usage
+Enable/disable endpoints
+API key management
+
+🔹 OUTPUT:
+
+Full Admin Panel UI
+Backend APIs
+Database schema
+Role-based access system
+Fully responsive design
+Production-ready structure
+
+Design the UI like a premium SaaS dashboard (clean, modern, fast).
+Ensure everything can be controlled from the admin panel without code changes.

@@ -1,0 +1,135 @@
+Upgrade the LIVE CLASS system to support RECORDING and REPLAY functionality.
+
+GOAL:
+- Record educator's live stream
+- Save recording automatically after live ends
+- Allow students to watch recorded session anytime
+
+====================================
+
+1. RECORDING SYSTEM (CORE)
+
+- Record ONLY educator stream (not students)
+
+Use:
+- MediaRecorder API (basic)
+OR
+- Server-side recording (preferred for scalability)
+
+Implementation:
+
+const mediaRecorder = new MediaRecorder(stream);
+mediaRecorder.start();
+
+- Capture:
+  - Video (camera or screen)
+  - Audio (mic)
+
+====================================
+
+2. START RECORDING
+
+- When educator clicks "Start Live":
+  → Automatically start recording
+
+- Add toggle:
+  [ ] Record this session
+
+====================================
+
+3. STOP RECORDING
+
+- When educator clicks "End Live":
+  → Stop recording
+
+mediaRecorder.stop()
+
+====================================
+
+4. SAVE RECORDING
+
+- Convert recorded chunks into video file (mp4/webm)
+
+- Upload to:
+  - AWS S3 OR
+  - Cloudinary OR
+  - Local storage (for MVP)
+
+Save in database:
+
+RecordedSessions:
+- id
+- liveSessionId
+- videoUrl
+- duration
+- createdAt
+
+====================================
+
+5. STUDENT REPLAY SYSTEM
+
+- Add new section:
+  "Recorded Classes" or "Watch Replay"
+
+- When student clicks:
+  → Show video player
+
+Features:
+- Play / Pause
+- Seek (forward/backward)
+- Playback speed (1x, 1.5x, 2x)
+
+====================================
+
+6. ACCESS CONTROL
+
+- If session was FREE:
+  → All students can watch recording
+
+- If session was PAID:
+  → Only purchased students can watch
+
+====================================
+
+7. UI/UX
+
+- Show badge:
+  🎥 "Recorded"
+
+- Live class card after end:
+  → Convert into "Watch Replay"
+
+====================================
+
+8. ADMIN PANEL
+
+- View all recordings
+- Delete / edit recording
+- See views count
+
+====================================
+
+9. PERFORMANCE (IMPORTANT)
+
+- Compress video before upload
+- Use chunk upload for large files
+
+====================================
+
+10. BONUS FEATURES
+
+- Add notes/timestamps
+- Auto generate thumbnails
+- Download option (optional)
+
+====================================
+
+IMPORTANT:
+- Recording must be automatic
+- No manual upload required
+- Must work for web + mobile
+
+DELIVERABLE:
+- Fully working recording system
+- Replay video player
+- Secure access control

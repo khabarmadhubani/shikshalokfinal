@@ -1,0 +1,79 @@
+Upgrade the existing LIVE CLASS system in my SaaS education platform to support easy selection and use of external camera and microphone devices for Admin/Educators.
+
+Tech Stack:
+- Frontend: React / Next.js
+- Backend: Node.js + Express
+- Realtime: WebRTC (navigator.mediaDevices API)
+
+FEATURE REQUIREMENTS:
+
+1. DEVICE DETECTION
+- Detect all available media devices using:
+  navigator.mediaDevices.enumerateDevices()
+- List:
+  - Video input devices (internal + external cameras)
+  - Audio input devices (internal + external microphones)
+  - Audio output devices (speakers/headphones)
+
+2. DEVICE SELECTION UI (VERY IMPORTANT)
+- Before joining live class, show a "Device Setup Screen"
+- Dropdown selectors:
+  - Select Camera
+  - Select Microphone
+  - Select Speaker
+
+- Show LIVE PREVIEW of selected camera
+- Show MIC TEST (audio level indicator)
+
+3. SWITCH DEVICE DURING LIVE CLASS
+- Allow educator to change camera/mic while live
+- Use:
+  getUserMedia() with deviceId
+- Replace tracks dynamically without disconnecting session
+
+4. EXTERNAL DEVICE SUPPORT
+- Must support:
+  - USB Webcam
+  - DSLR via capture card
+  - External USB mic
+  - Bluetooth mic/headphones
+
+- Auto-detect when device is plugged/unplugged
+- Show notification: "New device detected"
+
+5. VIDEO QUALITY CONTROL
+- Allow educator to select:
+  - 360p / 720p / 1080p
+- Auto adjust based on internet speed
+
+6. ERROR HANDLING
+- If camera/mic not detected:
+  → Show clear error message
+- If permission denied:
+  → Guide user to enable permissions
+
+7. PERMISSIONS FLOW
+- Ask camera + mic permission before joining
+- Show instructions if blocked (browser settings help)
+
+8. ADMIN EXPERIENCE (PRIORITY)
+- One-click "Test Setup" before going live
+- Save preferred device (remember selection)
+
+9. UI/UX
+- Clean modal or setup page like Zoom/Google Meet
+- Icons + labels for each device
+- Responsive for mobile (if external supported)
+
+10. BACKEND (Optional logging)
+- Save device usage logs (optional analytics)
+
+IMPORTANT:
+- Must work smoothly on Chrome (primary target)
+- No page reload required when switching devices
+- Ensure low latency
+
+DELIVERABLE:
+- Fully working device selection + external device support
+- Integrated with existing live streaming system
+- Clean reusable components

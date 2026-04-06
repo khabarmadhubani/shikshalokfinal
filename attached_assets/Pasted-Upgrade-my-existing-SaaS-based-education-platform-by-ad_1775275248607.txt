@@ -1,0 +1,81 @@
+Upgrade my existing SaaS-based education platform by adding a fully functional built-in LIVE CLASS system (without using YouTube or Zoom any other platform).
+
+Tech Stack:
+- Frontend: React / Next.js (responsive for web + mobile)
+- Backend: Node.js + Express
+- Database: MongoDB / PostgreSQL
+- Realtime: WebRTC + Socket.io
+- Media Server: Use open-source WebRTC SFU like mediasoup or simple-peer (for MVP)
+
+Core Requirements:
+
+1. LIVE CLASS SYSTEM
+- Educator can start live class from their dashboard with one click ("Go Live" button)
+- Admin can also schedule or start live sessions
+- Generate unique live class room ID automatically
+- Students can join live class from student panel / app
+
+2. VIDEO & AUDIO
+- Use WebRTC for real-time video/audio streaming
+- Support:
+  - Camera ON/OFF
+  - Mic ON/OFF
+  - Screen sharing (important for teaching)
+
+3. LIVE CHAT
+- Real-time chat during live class using Socket.io
+- Students can ask questions
+- Educator can reply or pin messages
+
+4. INTERACTIVE FEATURES
+- Raise hand feature
+- Polls / quizzes during live class
+- Live attendance tracking
+
+5. RECORDING FEATURE
+- Record live session (server-side or client-based)
+- Save recording in database/cloud (AWS S3 or local storage)
+- Students can watch recording later
+
+6. ADMIN CONTROL PANEL
+- See all live classes (ongoing + scheduled)
+- Force stop any session
+- Monitor participants
+
+7. PERFORMANCE OPTIMIZATION
+- Use SFU (Selective Forwarding Unit) for scalability
+- Limit max participants (e.g., 100 per class)
+- Adaptive video quality
+
+8. SECURITY
+- Token-based authentication (JWT)
+- Only enrolled students can join class
+- Prevent unauthorized access
+
+9. UI/UX
+- Modern live class interface (like Zoom / Google Meet)
+- Responsive for mobile apps
+- Show:
+  - Video grid
+  - Chat sidebar
+  - Participants list
+
+10. NOTIFICATIONS
+- Notify students before class (push/email)
+- “Live Now” badge in app
+
+Bonus:
+- Add whiteboard feature (canvas drawing)
+- Add class timer
+- Add reaction emojis
+
+Deliverables:
+- Full working code integrated into existing system
+- Separate modules for live streaming
+- Clean folder structure
+- API endpoints + frontend integration
+- Deployment-ready (Hostinger VPS compatible)
+
+IMPORTANT:
+- Do NOT use third-party live platforms like Zoom or YouTube
+- Everything must be built inside the app using WebRTC

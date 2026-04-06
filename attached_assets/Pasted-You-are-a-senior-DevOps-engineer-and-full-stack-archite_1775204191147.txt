@@ -1,0 +1,93 @@
+You are a senior DevOps engineer and full-stack architect.
+
+I have built a complete SaaS system on Replit that includes:
+
+Frontend (React / Next.js)
+Backend (Node.js / Express or similar)
+Database (PostgreSQL / MongoDB)
+Admin Panel
+Educator Panel
+Student Panel
+Mobile App (React Native / Flutter)
+
+Now I want to:
+
+Transfer this entire project to another Replit account
+Ensure zero data loss and zero configuration errors
+Prepare the project for production deployment
+Deploy backend & frontend properly
+Build and publish mobile apps on Play Store and App Store
+
+Your tasks:
+
+🔹 STEP 1: PROJECT EXPORT
+Generate a complete export strategy:
+All source code (frontend + backend + mobile app)
+Environment variables (.env)
+Database schema and data dump
+Assets and uploads
+Convert project into a GitHub repository (if not already)
+Ensure .replit and replit.nix configs are included
+🔹 STEP 2: TRANSFER TO NEW REPLIT ACCOUNT
+Guide how to safely import project into another Replit account
+Restore environment variables securely
+Reconnect database without breaking connections
+Fix dependency issues automatically
+🔹 STEP 3: DATABASE MIGRATION
+Export current database (SQL/NoSQL)
+Create migration scripts
+Reconnect database in new environment
+Ensure all user data, auth, and roles remain intact
+🔹 STEP 4: ERROR FIXING & TESTING
+Automatically detect:
+Broken APIs
+Missing dependencies
+गलत routes
+Fix all errors
+Run full system test:
+Admin panel
+Student panel
+Educator panel
+🔹 STEP 5: PRODUCTION SETUP
+Setup:
+Proper folder structure
+Environment configs
+Security (JWT, auth, rate limiting)
+Optimize performance
+🔹 STEP 6: MOBILE APP BUILD
+Connect mobile app with new backend API
+Setup:
+Android build (APK + AAB)
+iOS build (IPA)
+Fix API URLs and environment configs
+🔹 STEP 7: PLAY STORE DEPLOYMENT
+Generate:
+App name
+Description
+Keywords
+Privacy policy
+Guide for:
+Google Play Console upload
+AAB file upload
+Testing and publishing
+🔹 STEP 8: APP STORE DEPLOYMENT
+Setup iOS app:
+Certificates
+Provisioning profiles
+Guide:
+App Store Connect upload
+TestFlight testing
+Final submission
+🔹 STEP 9: FINAL CHECKLIST
+Ensure everything works:
+Login/signup
+Payments (if any)
+Notifications
+Mobile + Web sync
+
+Output should be:
+
+Step-by-step instructions
+Commands and scripts
+Error-free deployment plan
+Beginner-friendly but production-grade

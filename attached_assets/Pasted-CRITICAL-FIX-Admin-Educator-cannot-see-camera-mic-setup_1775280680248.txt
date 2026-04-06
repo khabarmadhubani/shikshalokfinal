@@ -1,0 +1,150 @@
+CRITICAL FIX: Admin/Educator cannot see camera/mic setup or go live controls.
+
+CURRENT ISSUE:
+- All users (admin, educator, student) see the same "Waiting for educator to start" screen.
+- No broadcaster UI exists for admin/educator.
+- Admin/Educator cannot start live session.
+
+THIS MUST BE FIXED COMPLETELY.
+
+====================================
+
+1. FORCE ROLE-BASED UI SPLIT
+
+Implement STRICT role-based rendering:
+
+IF role === "admin" OR "educator":
+   → DO NOT show waiting screen
+   → SHOW "BROADCAST SETUP SCREEN"
+
+IF role === "student":
+   → SHOW waiting screen (correct behavior)
+
+====================================
+
+2. CREATE NEW COMPONENT (IMPORTANT)
+
+Create a separate component:
+
+/components/live/BroadcasterPanel.jsx
+
+This MUST include:
+
+- Camera selection dropdown
+- Microphone selection dropdown
+- Live video preview
+- Mic audio level indicator
+
+Buttons:
+- "Start Live"
+- Camera toggle
+- Mic toggle
+- Screen share
+
+====================================
+
+3. DEVICE ACCESS (MANDATORY)
+
+Use:
+
+navigator.mediaDevices.getUserMedia({
+  video: true,
+  audio: true
+})
+
+AND:
+
+navigator.mediaDevices.enumerateDevices()
+
+- Load available camera + mic
+- Show in dropdown
+- Allow selection using deviceId
+
+====================================
+
+4. PREVIEW BEFORE LIVE
+
+- Show real-time camera preview
+- Show mic test (audio meter)
+
+====================================
+
+5. GO LIVE FUNCTION
+
+When "Start Live" clicked:
+
+- Initialize WebRTC stream
+- Publish as broadcaster
+- Set isLive = true
+
+====================================
+
+6. MAIN PAGE FIX (VERY IMPORTANT)
+
+In your LiveRoom page:
+
+REPLACE THIS:
+
+showWaitingScreen()
+
+WITH:
+
+if (user.role === "admin" || user.role === "educator") {
+   return <BroadcasterPanel />
+} else {
+   return <StudentView />
+}
+
+====================================
+
+7. REMOVE WRONG UI
+
+REMOVE these from admin/educator view:
+- "Waiting for educator..."
+- Raise hand button
+- Student controls
+
+====================================
+
+8. DEBUG CHECK (IMPORTANT)
+
+Add console log:
+
+console.log("USER ROLE:", user.role)
+
+Ensure role is correct:
+- admin
+- educator
+
+If role is wrong → FIX AUTH SYSTEM
+
+====================================
+
+9. BACKEND VALIDATION
+
+- Only admin/educator can call:
+   startLiveSession()
+
+- Students must be blocked from publishing stream
+
+====================================
+
+10. FINAL RESULT (EXPECTED)
+
+ADMIN / EDUCATOR:
+- Camera setup screen
+- Mic setup
+- Preview
+- Go Live button
+
+STUDENT:
+- Waiting screen → Auto live video
+
+====================================
+
+IMPORTANT:
+- This is a BROADCAST system, NOT a meeting
+- Only ONE broadcaster allowed
+- Students should NEVER see camera options
+
+DELIVER FULL WORKING IMPLEMENTATION.

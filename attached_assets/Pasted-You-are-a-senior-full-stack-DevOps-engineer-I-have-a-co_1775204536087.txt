@@ -1,0 +1,71 @@
+You are a senior full-stack DevOps engineer.
+
+I have a complete SaaS project built on Replit with:
+
+Frontend (React / Next.js)
+Backend (Node.js / Express or API-based system)
+Admin Panel
+Educator Panel
+Student Panel
+Mobile App (React Native / Flutter)
+
+Your task is to convert and optimize this entire project for production deployment on Hostinger (shared hosting / VPS).
+
+🔥 REQUIREMENTS:
+Project Optimization
+Clean and structure the entire codebase
+Remove unnecessary files and errors
+Fix all dependency issues
+Ensure production-ready build
+Frontend Deployment
+Build the frontend for production (npm run build)
+Convert it into static files if needed
+Ensure it works on Hostinger (public_html)
+Backend Deployment
+Prepare backend for VPS hosting (Node.js supported)
+Create proper server entry (server.js / index.js)
+Add environment variable support (.env)
+Ensure API routes work correctly
+Database Setup
+Configure database (MySQL / MongoDB)
+Provide migration/setup steps
+Ensure secure connection
+Hostinger Deployment Setup
+Provide step-by-step deployment:
+File structure for Hostinger
+Where to upload files (public_html / root)
+How to connect domain
+Setup Node.js app (if VPS)
+Setup SSL (HTTPS)
+Mobile App Setup
+Connect mobile app with live API URL
+Replace localhost with production domain
+Fix all API endpoints
+Generate:
+Android APK + AAB (for Play Store)
+iOS build setup (for App Store)
+Environment Configuration
+Create .env.example file
+Add all required keys (API URL, DB, JWT, etc.)
+Error Handling & Testing
+Fix all runtime errors
+Ensure app works smoothly in production
+Add basic logging
+Performance Optimization
+Enable caching
+Compress assets
+Optimize images and scripts
+Final Output
+Give:
+Clean production-ready code
+Deployment guide (step-by-step)
+Commands list
+Folder structure
+Common error fixes
+⚠️ IMPORTANT:
+Do NOT break existing functionality
+Keep UI same
+Ensure all panels (admin, educator, student) work
+Make it beginner-friendly deployment
+
+Now analyze my full project and transform it into a complete production-ready SaaS system deployable on Hostinger + Mobile App stores.

@@ -1,0 +1,127 @@
+Upgrade the homepage UI of my education SaaS platform to a PREMIUM LIGHT MODE design.
+
+GOAL:
+- Clean, modern, and premium look like top edtech apps (Unacademy, Byju’s)
+- Highly engaging and conversion-focused homepage
+
+====================================
+
+1. COLOR SYSTEM (MANDATORY)
+
+Use this exact color palette:
+
+Primary: #2563EB (blue)
+Secondary: #7C3AED (purple)
+Background: #F8FAFC (light)
+Card: #FFFFFF
+Text Primary: #0F172A
+Text Secondary: #64748B
+
+Buttons:
+- Gradient: linear-gradient(135deg, #2563EB, #7C3AED)
+
+====================================
+
+2. HOMEPAGE STRUCTURE
+
+Create sections:
+
+1. HERO SECTION
+- Big heading: “Learn Anytime, Anywhere”
+- Subheading
+- CTA button: “Start Learning”
+- Add illustration or student image
+
+2. FEATURE SECTION
+- Cards with icons:
+  - Live Classes
+  - QBank
+  - Mock Tests
+  - Recorded Courses
+
+3. LIVE CLASSES SECTION
+- Show live/ongoing classes
+- Add "LIVE" badge (red)
+
+4. POPULAR COURSES
+- Card layout with:
+  - Course image
+  - Title
+  - Price / Free tag
+
+5. TESTIMONIAL SECTION
+- Student feedback cards
+
+6. FOOTER
+- Clean minimal footer
+
+====================================
+
+3. UI STYLE (VERY IMPORTANT)
+
+- Use rounded corners: 12px–16px
+- Soft shadows:
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05)
+
+- Spacing:
+  padding: 16px–24px
+
+- Use clean typography (Poppins / Inter)
+
+====================================
+
+4. NAVBAR
+
+- Sticky top navbar
+- White background with slight blur:
+  backdrop-filter: blur(10px)
+
+- Include:
+  - Logo
+  - Home
+  - Courses
+  - Live Classes
+  - Login/Profile
+
+====================================
+
+5. BUTTON DESIGN
+
+Primary Button:
+- Gradient background
+- Rounded
+- Hover effect (slight scale)
+
+====================================
+
+6. RESPONSIVENESS
+
+- Fully mobile responsive
+- Grid → stack on mobile
+- Buttons easy to tap
+
+====================================
+
+7. ANIMATIONS (PREMIUM TOUCH)
+
+- Smooth hover effects
+- Fade-in sections on scroll
+- Button hover scale
+
+====================================
+
+8. DARK MODE SUPPORT (OPTIONAL)
+
+- Add toggle for dark/light mode
+
+====================================
+
+IMPORTANT:
+- Do NOT use too many colors
+- Keep design minimal and premium
+- Focus on clean layout like modern SaaS apps
+
+DELIVER:
+- Fully working homepage UI (React/Next.js)
+- Clean reusable components
+- Production-ready design

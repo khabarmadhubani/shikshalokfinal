@@ -1,0 +1,140 @@
+Add a complete QBank (Question Bank) module to my existing SaaS-based education platform (web + mobile app).
+
+Tech Stack:
+- Frontend: React / Next.js
+- Backend: Node.js + Express
+- Database: MongoDB / PostgreSQL
+
+FEATURE STRUCTURE:
+
+1. STUDENT SIDE (Frontend)
+
+- Add a new tab/menu: "QBank"
+- When user clicks QBank:
+  → Show list of Subjects (with icons + total questions count)
+
+- When user clicks a Subject:
+  → Show two sections:
+     a) Practice Mode (view questions one by one)
+     b) Quiz Mode (start timed quiz)
+
+- Question UI:
+  - MCQ format (4 options)
+  - Show question, options, explanation (after answer)
+  - Next / Previous navigation
+  - Bookmark question
+  - Show progress (e.g., 5/20)
+
+- Quiz Mode:
+  - Timer (e.g., 30 mins)
+  - Auto submit on timeout
+  - Show result after completion:
+    - Score
+    - Correct / Wrong
+    - Solutions
+
+2. ADMIN PANEL
+
+- Add "QBank Management" section
+
+ADMIN FEATURES:
+- Create Subject
+- Edit/Delete Subject
+
+- Add Questions:
+  - Select Subject
+  - Add:
+    - Question
+    - 4 options
+    - Correct answer
+    - Explanation
+    - Difficulty level (Easy/Medium/Hard)
+
+- Bulk Upload:
+  - Upload questions via CSV/Excel
+
+- Quiz Control:
+  - Create quiz sets
+  - Assign number of questions
+  - Set timer
+
+- Analytics:
+  - Track student performance
+  - Subject-wise accuracy
+  - Most attempted questions
+
+3. DATABASE STRUCTURE
+
+Create collections/tables:
+
+Subjects:
+- id
+- name
+- icon
+- totalQuestions
+
+Questions:
+- id
+- subjectId
+- questionText
+- options[]
+- correctAnswer
+- explanation
+- difficulty
+
+Quizzes:
+- id
+- subjectId
+- questionIds[]
+- timer
+
+UserAttempts:
+- userId
+- quizId
+- answers
+- score
+- timestamp
+
+4. API ENDPOINTS
+
+- GET /subjects
+- GET /questions?subjectId=
+- POST /quiz/start
+- POST /quiz/submit
+- GET /results
+
+Admin:
+- POST /admin/subject
+- POST /admin/question
+- PUT /admin/question/:id
+- DELETE /admin/question/:id
+
+5. UI/UX DESIGN
+
+- Clean card-based subject UI
+- Quiz interface similar to competitive exam apps
+- Mobile responsive design
+- Dark/light mode support
+
+6. SECURITY
+
+- JWT authentication
+- Only admin can modify questions
+- Students can only attempt/view
+
+7. BONUS FEATURES
+
+- Daily practice questions
+- Leaderboard
+- Weak topic analysis
+- Save/bookmark questions
+
+IMPORTANT:
+- Fully integrate with existing system
+- Do not break current features
+- Ensure fast loading (pagination/lazy load)
+
+DELIVERABLE:
+- Full working QBank system
+- Admin + Student integration
+- Clean, modular code
