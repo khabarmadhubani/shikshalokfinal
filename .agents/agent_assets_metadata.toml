@@ -41,3 +41,9 @@ id = "gx2hVmuO7NJl-KwCuW_24"
 uri = "file://DEPLOY-GUIDE.md"
 type = "text"
 title = "ShikshaLok — Complete Deployment Guide (All Apps + Custom Domain)"
+
+[[outputs]]
+id = "AR5_dA8qeymGAzDhzXqyN"
+uri = "file://EXPO-BUILD-GUIDE.md"
+type = "text"
+title = "ShikshaLok — Expo APK & AAB Build Guide (Step by Step)"
