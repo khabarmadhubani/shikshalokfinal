@@ -35,3 +35,9 @@ id = "G82K_mOb5wCmcrkLFkwde"
 uri = "file://shikshaalok-production.tar.gz"
 type = "unspecified"
 title = "ShikshaLok — Production Build (Hostinger Ready)"
+
+[[outputs]]
+id = "gx2hVmuO7NJl-KwCuW_24"
+uri = "file://DEPLOY-GUIDE.md"
+type = "text"
+title = "ShikshaLok — Complete Deployment Guide (All Apps + Custom Domain)"
