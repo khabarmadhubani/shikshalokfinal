@@ -171,13 +171,9 @@ export default function Dashboard() {
   });
 
   // Fetch all courses so we can get full details for enrolled ones
-  const { data: coursesData, isLoading: coursesLoading } = useListCourses({
-    query: { queryKey: ["/api/courses"] }
-  });
+  const { data: coursesData, isLoading: coursesLoading } = useListCourses({ limit: 200 });
 
-  const { data: testsData, isLoading: testsLoading } = useListTests({
-    query: { queryKey: ["/api/tests"] }
-  });
+  const { data: testsData, isLoading: testsLoading } = useListTests();
 
   // Fetch this student's doubts
   const { data: myDoubts = [], isLoading: doubtsLoading } = useQuery({

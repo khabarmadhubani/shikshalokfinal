@@ -361,14 +361,15 @@ export default function Home() {
           indigo: "from-indigo-500 to-indigo-700",
           yellow: "from-yellow-500 to-orange-600",
         };
-        const featureItems = config.featuresSection?.items?.length
+        type FeatureItem = { icon: string; color: string; title: string; description: string };
+        const featureItems: FeatureItem[] = (config.featuresSection?.items?.length
           ? config.featuresSection.items
           : [
               { icon: "📺", color: "blue",   title: "Live Classes",      description: "Join real-time sessions with top educators and get doubts resolved instantly." },
               { icon: "🗄️", color: "violet", title: "QBank",             description: "10,000+ curated questions with detailed solutions for every topic and exam." },
               { icon: "📋", color: "green",  title: "Mock Tests",        description: "Simulate real exam conditions with AI-powered analytics and rankings." },
               { icon: "🎬", color: "rose",   title: "Recorded Courses",  description: "Watch at your own pace, rewind and relearn until you're confident." },
-            ];
+            ]) as FeatureItem[];
         return (
           <section className="py-16 bg-[#F8FAFC] border-y border-border/60 reveal-section">
             <div className="container mx-auto px-4">

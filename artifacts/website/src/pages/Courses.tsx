@@ -1,6 +1,6 @@
 import { Layout } from "@/components/Layout";
 import { CourseCard } from "@/components/CourseCard";
-import { useListCourses } from "@workspace/api-client-react";
+import { useListCourses, getListCoursesQueryKey } from "@workspace/api-client-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -22,17 +22,18 @@ export default function Courses() {
 
   const isFiltering = !!(search || (category && category !== "all"));
 
+  const filteredParams = { category: category && category !== "all" ? category : undefined, search: search || undefined, limit: 50 };
+  const allParams = { limit: 200 };
+
   // Fetch filtered results when searching/filtering
-  const { data: filteredData, isLoading: filteredLoading } = useListCourses({
-    category: category && category !== "all" ? category : undefined,
-    search: search || undefined,
-    limit: 50,
-  }, { query: { enabled: isFiltering } });
+  const { data: filteredData, isLoading: filteredLoading } = useListCourses(filteredParams, {
+    query: { enabled: isFiltering, queryKey: getListCoursesQueryKey(filteredParams) },
+  });
 
   // Fetch all courses for category-wise view
-  const { data: allCoursesData, isLoading: allLoading } = useListCourses({
-    limit: 200,
-  }, { query: { enabled: !isFiltering } });
+  const { data: allCoursesData, isLoading: allLoading } = useListCourses(allParams, {
+    query: { enabled: !isFiltering, queryKey: getListCoursesQueryKey(allParams) },
+  });
 
   const isLoading = isFiltering ? filteredLoading : allLoading;
 
