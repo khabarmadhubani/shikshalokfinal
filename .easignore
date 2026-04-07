@@ -6,9 +6,9 @@
 # Root node_modules — EAS installs fresh on their servers
 node_modules/
 
-# Exclude pnpm workspace config so EAS treats mobile as standalone
-pnpm-workspace.yaml
-pnpm-lock.yaml
+# Exclude ROOT pnpm workspace config (anchored with / so mobile's copies are kept)
+/pnpm-workspace.yaml
+/pnpm-lock.yaml
 
 # Other artifacts not needed for mobile build
 artifacts/admin/
