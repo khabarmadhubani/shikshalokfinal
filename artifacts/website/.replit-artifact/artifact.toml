@@ -11,7 +11,7 @@ version = "1.0.0"
 
 [[services]]
 name = "web"
-paths = [ "/website/" ]
+paths = [ "/", "/website/" ]
 localPort = 19161
 
 [services.development]
