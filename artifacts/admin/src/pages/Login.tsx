@@ -23,13 +23,6 @@ export default function Login() {
     if (!ok) setError("Invalid credentials. Please check your email and password.");
   }
 
-  function fillDemo(role: string) {
-    if (role === "super") { setEmail("admin@shikshaalok.com"); setPassword("Admin@1234"); }
-    if (role === "sub") { setEmail("subadmin@shikshaalok.com"); setPassword("Sub@1234"); }
-    if (role === "mod") { setEmail("mod@shikshaalok.com"); setPassword("Mod@1234"); }
-    setError("");
-  }
-
   return (
     <div className="min-h-screen bg-background flex items-center justify-center p-4">
       {/* Background gradient blobs */}
@@ -68,7 +61,7 @@ export default function Login() {
                   type="email"
                   value={email}
                   onChange={e => setEmail(e.target.value)}
-                  placeholder="admin@shikshaalok.com"
+                  placeholder="Enter your email"
                   autoComplete="email"
                   className="w-full pl-10 pr-4 py-2.5 bg-muted/20 border border-card-border rounded-xl text-sm text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary/40 transition-colors"
                 />
@@ -115,36 +108,6 @@ export default function Login() {
             </button>
           </form>
 
-          {/* Demo credentials */}
-          <div className="mt-6 pt-5 border-t border-card-border">
-            <p className="text-xs text-center text-muted-foreground mb-3">Quick-fill demo credentials</p>
-            <div className="grid grid-cols-3 gap-2">
-              {[
-                { role: "super", label: "Super Admin", color: "text-primary" },
-                { role: "sub", label: "Sub Admin", color: "text-violet-400" },
-                { role: "mod", label: "Moderator", color: "text-green-400" },
-              ].map(({ role, label, color }) => (
-                <button
-                  key={role}
-                  type="button"
-                  onClick={() => fillDemo(role)}
-                  className="py-2 px-2 rounded-xl border border-card-border text-xs font-medium hover:bg-muted/20 transition-colors text-center"
-                >
-                  <span className={color}>{label}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Credentials hint */}
-        <div className="mt-4 p-4 bg-card/50 border border-card-border rounded-xl text-xs text-muted-foreground space-y-1.5">
-          <p className="font-semibold text-foreground mb-2">Default Credentials</p>
-          <div className="space-y-1 font-mono">
-            <p><span className="text-primary">Super Admin:</span> admin@shikshaalok.com / Admin@1234</p>
-            <p><span className="text-violet-400">Sub Admin:</span> subadmin@shikshaalok.com / Sub@1234</p>
-            <p><span className="text-green-400">Moderator:</span> mod@shikshaalok.com / Mod@1234</p>
-          </div>
         </div>
       </div>
     </div>
