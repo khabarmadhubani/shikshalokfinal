@@ -51,6 +51,11 @@
       "typedRoutes": true,
       "reactCompiler": true
     },
-    "extra": {}
+    "extra": {
+      "eas": {
+        "projectId": "4cdede6f-55df-40cd-aaab-b5a102f5c284"
+      }
+    },
+    "owner": "ravindra1234"
   }
 }
