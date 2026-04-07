@@ -47,3 +47,9 @@ id = "AR5_dA8qeymGAzDhzXqyN"
 uri = "file://EXPO-BUILD-GUIDE.md"
 type = "text"
 title = "ShikshaLok — Expo APK & AAB Build Guide (Step by Step)"
+
+[[outputs]]
+id = "Um_Fdh6pD9O2eqjWyWBvM"
+uri = "file://shikshalok-android-studio.tar.gz"
+type = "unspecified"
+title = "ShikshaLok Android Studio Project"
