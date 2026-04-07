@@ -1,0 +1,55 @@
+# ============================================================
+# EAS Build Upload Ignore File
+# Reduces upload from 1GB → ~30MB by excluding unused files
+# ============================================================
+
+# Root node_modules — EAS installs fresh on their servers
+node_modules/
+
+# Other frontend apps — not needed for mobile build
+artifacts/admin/
+artifacts/website/
+artifacts/educator-panel/
+artifacts/api-server/
+artifacts/mockup-sandbox/
+
+# Mobile's own node_modules — EAS installs them
+artifacts/mobile/node_modules/
+
+# Mobile web export (not needed for native build)
+artifacts/mobile/web-dist/
+
+# Lib node_modules — EAS installs them
+lib/*/node_modules/
+lib/integrations/*/node_modules/
+
+# Production build output
+production-build/
+
+# Large archive files
+*.tar.gz
+*.zip
+
+# Git history
+.git/
+
+# Replit-specific files
+.local/
+.replit
+replit.nix
+.upm/
+.config/
+
+# Documentation
+EXPO-BUILD-GUIDE.md
+DEPLOY-GUIDE.md
+HOSTINGER-SETUP.md
+REPLIT.md
+README.md
+
+# Scripts (not needed for mobile)
+scripts/
+
+# Attached assets
+attached_assets/
+screenshots/
