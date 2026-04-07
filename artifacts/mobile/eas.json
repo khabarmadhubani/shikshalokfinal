@@ -12,8 +12,8 @@
         "buildType": "apk"
       },
       "env": {
-        "EXPO_PUBLIC_DOMAIN": "yourdomain.com",
-        "EXPO_PUBLIC_API_URL": "https://yourdomain.com",
+        "EXPO_PUBLIC_DOMAIN": "shikshalok.online",
+        "EXPO_PUBLIC_API_URL": "https://shikshalok.online",
         "EAS_BUILD_NO_EXPO_GO_WARNING": "true"
       }
     },
@@ -24,8 +24,8 @@
         "gradleCommand": ":app:assembleRelease"
       },
       "env": {
-        "EXPO_PUBLIC_DOMAIN": "yourdomain.com",
-        "EXPO_PUBLIC_API_URL": "https://yourdomain.com",
+        "EXPO_PUBLIC_DOMAIN": "shikshalok.online",
+        "EXPO_PUBLIC_API_URL": "https://shikshalok.online",
         "EAS_BUILD_NO_EXPO_GO_WARNING": "true"
       }
     },
@@ -35,8 +35,8 @@
         "gradleCommand": ":app:bundleRelease"
       },
       "env": {
-        "EXPO_PUBLIC_DOMAIN": "yourdomain.com",
-        "EXPO_PUBLIC_API_URL": "https://yourdomain.com",
+        "EXPO_PUBLIC_DOMAIN": "shikshalok.online",
+        "EXPO_PUBLIC_API_URL": "https://shikshalok.online",
         "EAS_BUILD_NO_EXPO_GO_WARNING": "true"
       }
     }
