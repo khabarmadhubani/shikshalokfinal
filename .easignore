@@ -1,10 +1,14 @@
 # ============================================================
 # EAS Build Upload Ignore — Run from project ROOT
-# Reduces upload to ~25MB by excluding unused files
+# Reduces upload to ~10MB by excluding all non-mobile files
 # ============================================================
 
 # Root node_modules — EAS installs fresh on their servers
 node_modules/
+
+# Exclude pnpm workspace config so EAS treats mobile as standalone
+pnpm-workspace.yaml
+pnpm-lock.yaml
 
 # Other artifacts not needed for mobile build
 artifacts/admin/
@@ -13,14 +17,13 @@ artifacts/educator-panel/
 artifacts/api-server/
 artifacts/mockup-sandbox/
 
-# Mobile internals not needed in upload
+# Mobile internals EAS doesn't need
 artifacts/mobile/node_modules/
 artifacts/mobile/web-dist/
 artifacts/mobile/.expo/
 
-# Lib node_modules
-lib/*/node_modules/
-lib/integrations/*/node_modules/
+# Lib directory (local copy is inside mobile/local-libs now)
+lib/
 
 # Production build output
 production-build/

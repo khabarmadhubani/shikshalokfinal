@@ -4,6 +4,9 @@
       "eas": {
         "projectId": "40614128-bdd4-4dfc-9092-714c3e45baba"
       }
+    },
+    "android": {
+      "package": "com.shikshaalok.app"
     }
   }
 }
