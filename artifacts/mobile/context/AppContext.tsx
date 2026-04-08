@@ -441,7 +441,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     notifications: 3,
     coursesLoading: false,
     appSettings: DEFAULT_SETTINGS,
-    settingsLoaded: false,
+    settingsLoaded: true,
     followedEducators: [],
     educatorNotifications: [],
     educatorFollowersMap: {},

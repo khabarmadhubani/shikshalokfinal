@@ -3,7 +3,6 @@ import { router } from "expo-router";
 import * as Haptics from "expo-haptics";
 import React, { useState, useEffect } from "react";
 import {
-  ActivityIndicator,
   Alert,
   Image,
   KeyboardAvoidingView,
@@ -21,7 +20,7 @@ import { useColors } from "@/hooks/useColors";
 
 export default function LoginScreen() {
   const colors = useColors();
-  const { login, appSettings, settingsLoaded, refreshSettings } = useApp();
+  const { login, appSettings, refreshSettings } = useApp();
 
   useEffect(() => {
     refreshSettings();
@@ -40,14 +39,6 @@ export default function LoginScreen() {
   const [password, setPassword] = useState("");
   const [showPass, setShowPass] = useState(false);
   const [loading, setLoading] = useState(false);
-
-  if (!settingsLoaded) {
-    return (
-      <View style={{ flex: 1, backgroundColor: "#08080f", justifyContent: "center", alignItems: "center" }}>
-        <ActivityIndicator size="large" color="#7B61FF" />
-      </View>
-    );
-  }
 
   const handleLogin = async () => {
     if (!email || !password) {
