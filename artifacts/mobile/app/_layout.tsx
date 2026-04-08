@@ -104,24 +104,24 @@ export default function RootLayout() {
   }, []);
 
   return (
-    <SafeAreaProvider>
-      {fontsReady && (
-        <AppProvider>
-          <ErrorBoundary>
-            <QueryClientProvider client={queryClient}>
-              <GestureHandlerRootView style={{ flex: 1 }}>
-                <KeyboardProvider>
-                  <AnalyticsTracker />
-                  <RootLayoutNav />
-                </KeyboardProvider>
-              </GestureHandlerRootView>
-            </QueryClientProvider>
-          </ErrorBoundary>
-        </AppProvider>
-      )}
+    <SafeAreaProvider style={{ flex: 1, backgroundColor: "#FFFFFF" }}>
+      {/* Always render the app — splash overlays it while fonts / branding load */}
+      <AppProvider>
+        <ErrorBoundary>
+          <QueryClientProvider client={queryClient}>
+            <GestureHandlerRootView style={{ flex: 1 }}>
+              <KeyboardProvider>
+                <AnalyticsTracker />
+                <RootLayoutNav />
+              </KeyboardProvider>
+            </GestureHandlerRootView>
+          </QueryClientProvider>
+        </ErrorBoundary>
+      </AppProvider>
 
-      {/* Custom splash overlays on top, fades out when done */}
-      {!splashDone && (
+      {/* Custom splash overlays on top, fades out when animation is done
+          AND fonts are ready — prevents a black flash if fonts load slowly */}
+      {!(splashDone && fontsReady) && (
         <CustomSplash
           onFinish={() => setSplashDone(true)}
           splashScreenUrl={branding.splashScreenUrl}
