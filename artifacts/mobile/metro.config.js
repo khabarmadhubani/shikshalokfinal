@@ -11,10 +11,17 @@ const isEASBuild = process.env.EAS_BUILD === "1";
 
 if (!isEASBuild) {
   const workspaceRoot = path.resolve(projectRoot, "../..");
+
   config.watchFolders = [workspaceRoot];
   config.resolver.nodeModulesPaths = [
     path.resolve(projectRoot, "node_modules"),
     path.resolve(workspaceRoot, "node_modules"),
+  ];
+
+  // Block .local and .git directories to avoid watching temporary Replit files
+  config.resolver.blockList = [
+    /.*\/\.local\/.*/,
+    /.*\/\.git\/.*/,
   ];
 } else {
   config.resolver.nodeModulesPaths = [
