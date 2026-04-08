@@ -12,7 +12,13 @@ import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import React, { useEffect, useState } from "react";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
-import { KeyboardProvider } from "react-native-keyboard-controller";
+// Safe import — react-native-keyboard-controller native module is not available in Expo Go
+let KeyboardProvider: React.ComponentType<{ children: React.ReactNode }>;
+try {
+  KeyboardProvider = require("react-native-keyboard-controller").KeyboardProvider;
+} catch {
+  KeyboardProvider = ({ children }: { children: React.ReactNode }) => <>{children}</>;
+}
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
 import { ErrorBoundary } from "@/components/ErrorBoundary";
